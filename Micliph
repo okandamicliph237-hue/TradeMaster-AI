@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeMaster AI</title>
+<style>
+body {
+  margin: 0;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 18px;
+}
+header {
+  text-align: center;
+  color: #35d6a0;
+}
+.card {
+  background: #1c293b;
+  padding: 18px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+h2 { color: #35d6a0; }
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  border-radius: 6px;
+  border: none;
+}
+button {
+  padding: 13px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-weight: bold;
+  width: 48%;
+}
+.buy { background: #0caa70; }
+.sell { background: #e34d59; }
+.full { width: 100%; background: #2878e8; }
+.result { color: #35d6a0; font-size: 18px; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>TradeMaster AI</h1>
+<p>Your Trading Dashboard</p>
+</header>
+
+<div class="card">
+<h2>Market Analysis</h2>
+<select id="pair">
+<option>GBP/USD</option>
+<option>EUR/USD</option>
+<option>USD/JPY</option>
+<option>XAU/USD</option>
+</select>
+<p>Market direction: <span id="direction">Not selected</span></p>
+<button class="buy" onclick="setDirection('BUY')">BUY</button>
+<button class="sell" onclick="setDirection('SELL')">SELL</button>
+</div>
+
+<div class="card">
+<h2>Trade Calculator</h2>
+<label>Entry Price</label>
+<input id="entry" type="number" placeholder="Enter price">
+
+<label>Stop Loss</label>
+<input id="sl" type="number" placeholder="Enter stop loss">
+
+<label>Take Profit</label>
+<input id="tp" type="number" placeholder="Enter take profit">
+
+<label>Account Balance ($)</label>
+<input id="balance" type="number" placeholder="Enter balance">
+
+<label>Risk (%)</label>
+<input id="risk" type="number" value="1">
+
+<button class="full" onclick="calculate()">Calculate Risk</button>
+
+<p class="result" id="result">Your results will appear here.</p>
+</div>
+
+<script>
+function setDirection(value) {
+ document.getElementById("direction").textContent = value;
+}
+
+function calculate() {
+ let entry = Number(document.getElementById("entry").value);
+ let sl = Number(document.getElementById("sl").value);
+ let tp = Number(document.getElementById("tp").value);
+ let balance = Number(document.getElementById("balance").value);
+ let risk = Number(document.getElementById("risk").value);
+
+ if (!entry || !sl || !tp || !balance || risk <= 0 ||
+     entry === sl || entry === tp) {
+   document.getElementById("result").textContent =
+     "Please enter valid trade values.";
+   return;
+ }
+
+ let riskMoney = balance * risk / 100;
+ let rewardRatio = Math.abs(tp - entry) / Math.abs(entry - sl);
+
+ document.getElementById("result").innerHTML =
+   "Money at risk: $" + riskMoney.toFixed(2) +
+   "<br>Risk-to-reward: 1:" + rewardRatio.toFixed(2);
+}
+</script>
+
+</body>
+</html>
